@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronos Quest - Jogar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="jogo.css">
+  <link rel="icon" type="image/png" href="assets/site_images/favicon.jpg">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <ul class="nav-links">
+        <li><a href="index.html#historia">Historia</a></li>
+        <li><a href="index.html#bestiario">Bestiario</a></li>
+        <li class="nav-logo"><a href="index.html">CHRONOS<br><span>QUEST</span></a></li>
+        <li><a href="index.html#personagens">Personagens</a></li>
+        <li><a href="index.html#reliquias">Reliquias</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="game-wrapper">
+    <!-- TELA 1: SELEÇÃO DE HERÓI -->
+    <section id="tela-selecao" class="painel-jogo">
+      <h1 class="titulo-jogo">SELECIONE SEU OPERADOR</h1>
+      <input type="text" id="input-nome" class="input-heroi" placeholder="NOME DO HERÓI" maxlength="16">
+
+      <div class="cards-classes">
+        <button type="button" class="card-classe" onclick="iniciarJogo('ladino')">
+          <img src="assets/herois/ladino-icone-parado.jfif" alt="Ladino">
+          <h2>LADINO</h2>
+          <p>HP 60 | ATK 35</p>
+        </button>
+
+        <button type="button" class="card-classe" onclick="iniciarJogo('guerreiro')">
+          <img src="assets/herois/guerreiro-icone.jfif" alt="Guerreiro">
+          <h2>GUERREIRO</h2>
+          <p>HP 80 | ATK 25</p>
+        </button>
+
+        <button type="button" class="card-classe" onclick="iniciarJogo('paladino')">
+          <img src="assets/herois/paladino-icone.jfif" alt="Paladino">
+          <h2>PALADINO</h2>
+          <p>HP 100 | ATK 20</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- TELA 2: ARENA PRINCIPAL -->
+    <section id="tela-arena" class="painel-jogo oculto">
+      <!-- HUD DO HERÓI E DO TEMPO -->
+      <div class="hud-topo">
+        <div class="hud-heroi-info">
+          <img id="hud-heroi-icone" src="assets/herois/guerreiro-icone.jfif" alt="Icone Heroi" class="icone-status">
+          <div class="hud-barras">
+            <div class="hud-nome-linha">
+              <span id="hud-nome">HERÓI</span>
+              <span id="hud-nivel">NV 1</span>
+            </div>
+
+            <div class="barra-grupo">
+              <span class="barra-label">HP</span>
+              <div class="barra-fundo">
+                <div id="barra-vida-heroi" class="barra-preenchimento vida-fill"></div>
+              </div>
+              <span id="texto-vida-heroi" class="barra-valor">80/80</span>
+            </div>
+
+            <div class="barra-grupo">
+              <span class="barra-label">MP</span>
+              <div class="barra-fundo">
+                <div id="barra-mana-heroi" class="barra-preenchimento mana-fill"></div>
+              </div>
+              <span id="texto-mana-heroi" class="barra-valor">50/50</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-recursos">
+          <div class="recurso-box"><span>TEMPO</span><strong id="hud-tempo">10:00</strong></div>
+          <div class="recurso-box"><span>SETOR</span><strong id="hud-etapa">1 - 1/10</strong></div>
+          <div class="recurso-box"><span>OURO</span><strong id="hud-ouro">0</strong></div>
+          <div class="recurso-box"><span>POÇÕES</span><strong id="hud-pocoes">2/2</strong></div>
+        </div>
+      </div>
+
+      <!-- INVENTÁRIO DE ITENS EQUIPADOS -->
+      <div id="hud-itens" class="hud-itens"></div>
+
+      <!-- CAMPO DE BATALHA / EVENTO -->
+      <div class="campo-batalha">
+        <div class="combatente lado-heroi">
+          <img id="sprite-heroi-batalha" src="assets/herois/guerreiro-embatalha.jfif" alt="Heroi em Batalha" class="sprite-batalha">
+          <span id="tag-postura" class="tag-status oculto"></span>
+        </div>
+
+        <div class="combatente lado-inimigo">
+          <div class="inimigo-hud">
+            <span id="nome-inimigo">INIMIGO</span>
+            <div class="barra-fundo">
+              <div id="barra-vida-inimigo" class="barra-preenchimento vida-fill"></div>
+            </div>
+            <span id="texto-vida-inimigo" class="barra-valor">0/0</span>
+          </div>
+          <!-- Imagens especiais para loja/puzzle ou sprite do inimigo -->
+          <div id="container-evento-img" class="oculto">
+            <img id="img-evento-especial" src="" alt="Evento" class="img-evento-banner">
+          </div>
+          <img id="sprite-inimigo" src="assets/inimigos/eco_de_aço.jfif" alt="Inimigo" class="sprite-batalha">
+        </div>
+      </div>
+
+      <!-- FEEDBACK CURTO DE 1 LINHA -->
+      <div id="feedback-curto" class="feedback-box">COMBATE INICIADO</div>
+
+      <!-- PAINEL DE BOTÕES DINÂMICOS -->
+      <div id="painel-acoes" class="painel-acoes"></div>
+    </section>
+  </main>
+
+  <script src="jogo.js"></script>
+</body>
+</html>
