@@ -1,7 +1,0 @@
- Durante o tempo de desenvolvimento do projeto "Chronos Quest" para web, consegui portar a versão antiga do jogo em terminal usando bibliotecas, para uma versão totalmente feita em HTML, CSS e JS (obviamente dedicada a um site).
- Atualmente, o jogo possui exatamente as mesmas funções, com adição de imagens e ui/hud feita inteiramente de botões, substituindo o sistema antigo com keybinding.
-  Entretanto, uma adição totalmente nova foi a de uma espécie de blog dedicado a lore, inimigos, personagens e relíquias do jogo, dando uma prévia para o jogador antes de experienciar o mesmo. 
- É notável o uso de css básico, com o auxílio de IA em partes mais difíceis, por exemplo na seção de personagens existe um triângulo (que peguei inspiração da Triforce da franquia Zelda), no qual foi um verdadeiro desafio. Com a base dele criada ao uso de AI, eu modifiquei manualmente até conseguir o que queria. Ao comparar as duas versões a diferença é nítida: de RPG de texto roguelike para RPG de turnos visual roguelike. 
- Mas algo foi perdido por escolha própria na transição, que é o sistema Json de "Score" ou pontos se preferir (juntamente com os arquivos Json de personagens, inimigos, etc, mas esses foram para o início do código .js).
- Na minha opinião, o simples fato de ganhar já é o suficiente, pois o jogo estava e continua difícil pra caramba. 
- O que ainda falta fazer é não exibir todo o conteúdo do site, mostrar um pouco e adicionar um botão com "ver mais” em cada seção.
